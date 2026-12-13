@@ -46,16 +46,3 @@ Use Python 3.9–3.12 with a platform that provides a TensorFlow 2.19.1 wheel. T
 
 The refit command can take substantial time on CPU. It writes `model_selection.csv`, `monthly_counterfactual_refit.csv`, `figure5_counterfactual_refit.pdf` and an independent comparison with the manuscript values. Numerical optimizers, Bayesian sampling and TensorFlow can produce differences across software or hardware environments. The reference run provides the values from the original analysis.
 
-Local verification regenerated all main figure outputs and completed a fresh single-series model check for AIDS: all six candidates were evaluated, seasonal naïve was selected, and the 60-month forecast was written. A full fresh refit of all 28 series has yet to be verified.
-
-## 4. Verify the reported numbers
-
-```sh
-Rscript --vanilla scripts/verify_provincial.R
-Rscript --vanilla scripts/verify_counts.R
-```
-
-- The reference Figure 5 run reproduces overall deviations of −15.21%, +4.27% and +11.22% in the two phases and calendar year 2024, respectively. It reproduces vector-borne deviations of −89.65% and +120.11% across the two phases.
-- The provincial check recalculates Spearman's `rho = 0.9457933` across the 22 diseases from the saved national and pooled seven-province predictions. It does not refit the provincial models.
-- **Annual totals:** The 22 included categories have 60,496,673 reported cases and 355,672 reported deaths in the available annual records, corresponding to approximately 60.5 million cases and 356,000 deaths in the manuscript. Four case counts and five death counts are missing from the annual table. The independently compiled monthly model input has 73,209,901 reported cases and 349,715 reported deaths. The script records the two sources separately in `outputs/case_death_total_audit.csv`.
-- **Figure 1 aggregate definition:** The incidence and spatial analyses use the supplied `Total` rates for Class A and B diseases combined as a proxy for overall Class B incidence. Disease-specific and counterfactual analyses cover 22 included Class B categories. The 2024 national rates are 239.19 per 100,000 for the combined indicator and 208.27 per 100,000 for the sum over the 22 categories. See `outputs/map_total_rate_audit.csv` for the region-by-year comparisons.
