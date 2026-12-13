@@ -1,0 +1,19 @@
+.DS_Store
+.Rhistory
+.RData
+.Rproj.user/
+.venv/
+renv/library/
+# The allowlist contains the aggregate analysis tables and derived results.
+/data/local/*
+!/data/local/regional_rates_2005_2019_2024.csv
+!/data/local/national_annual_2005_2024.csv
+!/data/local/national_monthly_2005_2024.csv
+!/data/local/counterfactual_reference.rds
+!/data/local/provincial_reference.rds
+!/data/local/joinpoint/
+/data/local/joinpoint/*
+!/data/local/joinpoint/annual_rate_input.csv
+!/data/local/joinpoint/incidence_aapc.tsv
+/outputs/
+/nature-health-review-inputs.zip
