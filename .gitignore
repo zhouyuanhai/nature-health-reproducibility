@@ -11,6 +11,7 @@ renv/library/
 !/data/local/national_monthly_2005_2024.csv
 !/data/local/counterfactual_reference.rds
 !/data/local/provincial_reference.rds
+!/data/local/gbd_figure_source_data.csv
 !/data/local/joinpoint/
 /data/local/joinpoint/*
 !/data/local/joinpoint/annual_rate_input.csv

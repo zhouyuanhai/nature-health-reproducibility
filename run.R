@@ -31,7 +31,7 @@ scripts <- list(
 )
 selected <- switch(args[1],
   all = unlist(scripts, use.names = FALSE),
-  bundled = unlist(scripts[c("2", "3", "5")], use.names = FALSE),
+  bundled = unlist(scripts[c("2", "3", "4", "5")], use.names = FALSE),
   scripts[[args[1]]]
 )
 for (script in selected) {

@@ -5,7 +5,7 @@ This R project regenerates the main figure panels for the study of Class B notif
 ## 1. Set up
 
 1. Open a terminal in the repository root. Commands below work from that directory.
-2. The repository includes the analysis-ready surveillance tables, Joinpoint export and saved forecast outputs under `data/local/`. See the [data inventory](data/README.md) for the external inputs used for Figures 1 and 4. A separate complete input directory can be supplied using the `REPRO_DATA_DIR` environment variable.
+2. The repository includes the analysis-ready surveillance tables, GBD figure source data, Joinpoint export and saved forecast outputs under `data/local/`. See the [data inventory](data/README.md) for the external map inputs used for Figure 1. A separate input directory can be supplied using the `REPRO_DATA_DIR` environment variable.
 3. Install R and the figure dependencies. The local verification environment used R 4.5.0 on macOS arm64. See [software versions](ENVIRONMENT.md) for packages and the optional TensorFlow environment.
 
 ```sh
@@ -18,7 +18,7 @@ Rscript --vanilla install_dependencies.R
 Rscript --vanilla run.R bundled
 ```
 
-This generates Figures 2, 3 and 5 using the files in the repository. To run one figure, pass its number, for example `Rscript --vanilla run.R 5`. After obtaining the map and GBD inputs described in the data inventory, use `Rscript --vanilla run.R all` to generate every figure. Outputs are written to `outputs/`.
+This generates Figures 2–5 using the files in the repository. To run one figure, pass its number, for example `Rscript --vanilla run.R 5`. After obtaining the map inputs described in the data inventory, use `Rscript --vanilla run.R all` to generate every figure. Outputs are written to `outputs/`.
 
 | Manuscript figure | Analysis inputs | Output |
 | --- | --- | --- |
@@ -26,7 +26,7 @@ This generates Figures 2, 3 and 5 using the files in the repository. To run one 
 | 2. Disease rankings and changes in reported incidence | Regional rates, national rows | `figure2_rank_changes.tiff` |
 | 3A–B. National incidence and mortality rates | National annual surveillance | `figure3a_incidence.pdf`, `figure3b_mortality.pdf` |
 | 3C. Average annual percent changes | Saved Joinpoint incidence AAPC export | `figure3c_aapc.pdf` |
-| 4. GBD age-specific prevalence and DALY rates | GBD 2021 China export from IHME | `figure4_gbd_age.pdf` (also generates `gbd_sex_trends.pdf`) |
+| 4. GBD age-specific prevalence and DALY rates | Bundled figure source data from the GBD 2021 China estimates | `figure4_gbd_age.pdf` (also generates `gbd_sex_trends.pdf`) |
 | 5. National counterfactual predictions and deviations | Saved national forecasts and observations | `figure5_counterfactual_reference.pdf`, `phase_deviations_reference.csv`, `manuscript_checks_reference.csv` |
 
 Figure 3C starts from the Joinpoint estimates produced in the original analysis. The input rates for Joinpoint are also supplied. The R command recreates the plot from the export. Figures can differ in font rendering across systems.

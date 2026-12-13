@@ -3,7 +3,9 @@ library(data.table)
 library(patchwork)
 library(cowplot)
 
-csv_name <- if (file.exists(file.path(input_root, "gbd_china.csv.gz"))) "gbd_china.csv.gz" else "gbd_china.csv"
+available_inputs <- c("gbd_figure_source_data.csv", "gbd_china.csv.gz", "gbd_china.csv")
+csv_name <- available_inputs[file.exists(file.path(input_root, available_inputs))][1]
+if (is.na(csv_name)) stop("Missing Figure 4 source data. See data/README.md.")
 china_IBD <- fread(input_file(csv_name))
 
 china_IBD <- china_IBD %>% select(cause_name,
