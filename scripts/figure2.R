@@ -2,6 +2,7 @@ library(tidyverse)
 library(ggbump)
 library(ggtext)
 library(RColorBrewer)
+library(dlookr)
 
 incidence_data <- read_csv(input_file("regional_rates_2005_2019_2024.csv"), show_col_types = FALSE)
 
